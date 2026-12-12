@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descargar Scatto</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: #1e293b;
+      padding: 32px 24px;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { color: #94a3b8; font-size: 15px; margin-bottom: 24px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    .btn-android { background: #22c55e; color: #052e16; }
+    .btn-ios { background: #3b82f6; color: #ffffff; }
+    .note { font-size: 12px; color: #64748b; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Scatto</h1>
+    <p id="status">Detectando tu dispositivo...</p>
+
+    <a href="./Scatto.apk" download="Scatto.apk" class="btn btn-android">
+      Descargar para Android (.APK)
+    </a>
+
+    <a href="./web/" class="btn btn-ios">
+      Abrir en iPhone / iOS (Web App)
+    </a>
+
+    <div class="note">
+      En iPhone: abre en Safari, toca <strong>Compartir</strong> y elige <strong>Agregar a pantalla de inicio</strong>.
+    </div>
+  </div>
+
+  <script>
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    const status = document.getElementById("status");
+
+    if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      status.textContent = "iPhone detectado. Abriendo Scatto...";
+      setTimeout(() => { window.location.href = "./web/"; }, 800);
+    } else if (/android/i.test(ua)) {
+      status.textContent = "Android detectado. Iniciando descarga del APK...";
+      setTimeout(() => { window.location.href = "./Scatto.apk"; }, 800);
+    } else {
+      status.textContent = "Elige tu plataforma para continuar:";
+    }
+  </script>
+</body>
+</html>
